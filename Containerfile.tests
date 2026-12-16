@@ -28,6 +28,9 @@ ENV PYTHONPATH=/src:$PYTHONPATH
 RUN pip install --no-cache-dir \
       "litellm<1.106.0,!=1.82.7,!=1.82.8" \
       beeai-framework[vertexai,mcp,duckduckgo]==0.1.85 \
+      openinference-instrumentation-beeai==0.1.21 \
+      arize-phoenix-otel \
+      aiohttp>=3.12.15 \
       fastmcp \
       redis \
       backoff \
@@ -45,7 +48,11 @@ RUN pip install --no-cache-dir \
       specfile \
       "logdetective-mcp>=0.6.1" \
       "sentry-sdk>=2.56.0,<3" \
-      jwcrypto
+      jwcrypto \
+      nitrate \
+      tomli-w \
+      typer \
+      python-dotenv
 
 COPY beeai-redacted-thinking.patch /tmp
 RUN cd /opt/beeai-venv/lib/python3.13/site-packages \
